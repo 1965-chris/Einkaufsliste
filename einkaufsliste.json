@@ -1,7 +1,7 @@
 {
  "app": "Einkaufsliste",
  "version": "v1.52",
- "savedAt": "2026-11-28T04:27:59.650Z",
+ "savedAt": "2026-11-28T04:28:07.842Z",
  "items": [
   {
    "id": "mvzmz8b65fsngh",
@@ -466,9 +466,9 @@
    "cat": "getraenk",
    "note": "",
    "offer": null,
-   "forStock": false,
+   "forStock": true,
    "checked": false,
-   "updatedAt": 1795840077489
+   "updatedAt": 1795840085627
   }
  ],
  "favs": {
