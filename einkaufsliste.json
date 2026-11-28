@@ -1,7 +1,7 @@
 {
  "app": "Einkaufsliste",
  "version": "v1.52",
- "savedAt": "2026-11-28T04:26:56.707Z",
+ "savedAt": "2026-11-28T04:27:59.650Z",
  "items": [
   {
    "id": "mvzmz8b65fsngh",
@@ -456,6 +456,19 @@
    "updatedAt": 1794369441431,
    "checkedAt": 1794321187582,
    "deleted": true
+  },
+  {
+   "id": "mwzwtc4x5sy09w",
+   "name": "Coca Cola",
+   "detail": "",
+   "qty": 3,
+   "unit": "",
+   "cat": "getraenk",
+   "note": "",
+   "offer": null,
+   "forStock": false,
+   "checked": false,
+   "updatedAt": 1795840077489
   }
  ],
  "favs": {
@@ -485,12 +498,12 @@
    "deleted": true
   },
   "coca cola|": {
-   "count": 2,
+   "count": 3,
    "name": "Coca Cola",
    "detail": "",
    "cat": "getraenk",
-   "unit": "Tray",
-   "last": 1792758578602
+   "unit": "",
+   "last": 1795840077489
   },
   "pizza|thunfisch": {
    "count": 1,
@@ -1341,8 +1354,8 @@
    "name": "Coca Cola",
    "variants": [],
    "cat": "getraenk",
-   "unit": "Tray",
-   "updatedAt": 1792758578602
+   "unit": "",
+   "updatedAt": 1795840077489
   },
   "pizza": {
    "name": "Pizza",
@@ -6636,14 +6649,14 @@
    "name": "Coca Cola",
    "detail": "",
    "cat": "getraenk",
-   "unit": "Tray",
+   "unit": "",
    "shop": "",
    "pack": {
     "n": 6,
     "size": 1.25
    },
    "deposit": 1.5,
-   "updatedAt": 1792758597224
+   "updatedAt": 1795840077457
   },
   "h-milch 1,5%|laktosefrei": {
    "name": "H-Milch 1,5%",
