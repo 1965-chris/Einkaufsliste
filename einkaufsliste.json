@@ -1,297 +1,8 @@
 {
  "app": "Einkaufsliste",
  "version": "v1.52",
- "savedAt": "2026-11-29T18:04:39.388Z",
+ "savedAt": "2026-12-05T06:52:03.431Z",
  "items": [
-  {
-   "id": "mvzmz8b65fsngh",
-   "name": "Pommes",
-   "detail": "Meine Speisezeit Wellenschnitt Pommesfritrs",
-   "qty": 1,
-   "unit": "Pck.",
-   "cat": "tk",
-   "note": "",
-   "offer": {
-    "shop": "ALDI",
-    "price": 1.49,
-    "from": "",
-    "until": "",
-    "type": "normal",
-    "special": false,
-    "pack": {
-     "n": 1,
-     "size": 1,
-     "u": "kg"
-    },
-    "deposit": null,
-    "regular": null
-   },
-   "forStock": false,
-   "checked": true,
-   "updatedAt": 1793648943451,
-   "checkedAt": 1793648884064,
-   "deleted": true
-  },
-  {
-   "id": "mvzn1lij4w308a",
-   "name": "Mineralwasser",
-   "detail": "Miva Medium",
-   "qty": 1,
-   "unit": "Tray",
-   "cat": "getraenk",
-   "note": "",
-   "offer": {
-    "shop": "ALDI",
-    "price": 1.74,
-    "from": "",
-    "until": "",
-    "type": "normal",
-    "special": false,
-    "pack": {
-     "n": 6,
-     "size": 1.5
-    },
-    "deposit": 1.5,
-    "regular": null
-   },
-   "forStock": false,
-   "checked": true,
-   "updatedAt": 1793648943451,
-   "checkedAt": 1793648882871,
-   "deleted": true
-  },
-  {
-   "id": "mvzn21v3ihkxe9",
-   "name": "Family Cappuccino",
-   "detail": "Barissimo Family Cappuccino - Choco",
-   "qty": 1,
-   "unit": "Pck.",
-   "cat": "kaffee",
-   "note": "",
-   "offer": {
-    "shop": "ALDI",
-    "price": 3.49,
-    "from": "",
-    "until": "",
-    "type": "normal",
-    "special": false,
-    "pack": {
-     "n": 1,
-     "size": 0.5,
-     "u": "kg"
-    },
-    "deposit": null,
-    "regular": null
-   },
-   "forStock": false,
-   "checked": true,
-   "updatedAt": 1793648943451,
-   "checkedAt": 1793648881925,
-   "deleted": true
-  },
-  {
-   "id": "mvzn2qig33q6x1",
-   "name": "Brötchen",
-   "detail": "Goldähren Krüstchen",
-   "qty": 1,
-   "unit": "Pck.",
-   "cat": "brot",
-   "note": "",
-   "offer": {
-    "shop": "ALDI",
-    "price": 1.79,
-    "from": "",
-    "until": "",
-    "type": "normal",
-    "special": false,
-    "pack": {
-     "n": 1,
-     "size": 0.48,
-     "u": "kg"
-    },
-    "deposit": null,
-    "regular": null
-   },
-   "forStock": false,
-   "checked": true,
-   "updatedAt": 1793648943451,
-   "checkedAt": 1793648879556,
-   "deleted": true
-  },
-  {
-   "id": "mvzn60o10vstur",
-   "name": "Bohnen",
-   "detail": "Kings Crown Brechbohnen",
-   "qty": 1,
-   "unit": "Glas",
-   "cat": "vorrat",
-   "note": "",
-   "offer": {
-    "shop": "ALDI",
-    "price": null,
-    "from": "",
-    "until": "",
-    "type": "normal",
-    "special": false,
-    "pack": {
-     "n": 1,
-     "size": 0.66,
-     "u": "kg"
-    },
-    "deposit": null,
-    "regular": null
-   },
-   "forStock": false,
-   "checked": true,
-   "updatedAt": 1793648943451,
-   "checkedAt": 1793648881115,
-   "deleted": true
-  },
-  {
-   "id": "mvznb2g3x3syvm",
-   "name": "Suppengemüse",
-   "detail": "Lose Ware Suppengrün",
-   "qty": 1,
-   "unit": "Pck.",
-   "cat": "obst",
-   "note": "",
-   "offer": {
-    "shop": "ALDI",
-    "price": 1.99,
-    "from": "",
-    "until": "",
-    "type": "normal",
-    "special": false,
-    "pack": {
-     "n": 1,
-     "size": 0.8,
-     "u": "kg"
-    },
-    "deposit": null,
-    "regular": null
-   },
-   "forStock": false,
-   "checked": true,
-   "updatedAt": 1793648943451,
-   "checkedAt": 1793648877329,
-   "deleted": true
-  },
-  {
-   "id": "mvznd37071ybn5",
-   "name": "Fleisch",
-   "detail": "Meine Metzgerei Hackfleisch gemischt XXL",
-   "qty": 800,
-   "unit": "g",
-   "cat": "fleisch",
-   "note": "",
-   "offer": {
-    "shop": "ALDI",
-    "price": 5.29,
-    "from": "",
-    "until": "",
-    "type": "normal",
-    "special": false,
-    "pack": {
-     "n": 1,
-     "size": 0.8,
-     "u": "kg"
-    },
-    "deposit": null,
-    "regular": null
-   },
-   "forStock": false,
-   "checked": true,
-   "updatedAt": 1793648943451,
-   "checkedAt": 1793648880350,
-   "deleted": true
-  },
-  {
-   "id": "mvzo86wj3roukc",
-   "name": "Brötchen",
-   "detail": "Frische Backtheke Dinkelknoten",
-   "qty": 1,
-   "unit": "",
-   "cat": "brot",
-   "note": "",
-   "offer": {
-    "shop": "ALDI",
-    "price": 1.79,
-    "from": "",
-    "until": "",
-    "type": "normal",
-    "special": false,
-    "pack": {
-     "n": 1,
-     "size": 1,
-     "u": "st"
-    },
-    "deposit": null,
-    "regular": null
-   },
-   "forStock": false,
-   "checked": true,
-   "updatedAt": 1793648943451,
-   "checkedAt": 1793648878650,
-   "deleted": true
-  },
-  {
-   "id": "mvzo9kmj2cs01n",
-   "name": "Brötchen",
-   "detail": "Goldähren Sonntagsbrötchen",
-   "qty": 1,
-   "unit": "Pck.",
-   "cat": "brot",
-   "note": "",
-   "offer": {
-    "shop": "ALDI",
-    "price": 1.19,
-    "from": "",
-    "until": "",
-    "type": "normal",
-    "special": false,
-    "pack": {
-     "n": 1,
-     "size": 0.56,
-     "u": "kg"
-    },
-    "deposit": null,
-    "regular": null
-   },
-   "forStock": false,
-   "checked": true,
-   "updatedAt": 1793648943451,
-   "checkedAt": 1793648939292,
-   "deleted": true
-  },
-  {
-   "id": "mvzp0z183zqvzn",
-   "name": "Pizza",
-   "detail": "Dr. Oetker Die Ofenfrische Tomate Basilikum",
-   "qty": 2,
-   "unit": "",
-   "cat": "tk",
-   "note": "",
-   "offer": {
-    "shop": "EDEKA",
-    "price": 1.99,
-    "from": "2026-10-26",
-    "until": "2026-10-31",
-    "type": "app",
-    "special": true,
-    "pack": {
-     "n": 1,
-     "size": 1,
-     "u": "st"
-    },
-    "deposit": null,
-    "regular": 3.69
-   },
-   "forStock": false,
-   "checked": true,
-   "updatedAt": 1793650372628,
-   "checkedAt": 1793650370149,
-   "deleted": true
-  },
   {
    "id": "mw7mpnijaugw9s",
    "name": "H-Milch 1,5%",
@@ -475,7 +186,7 @@
   "melita barista ganze bohnen": {
    "name": "Melita Barista Ganze Bohnen",
    "count": 2,
-   "last": 1795975478495,
+   "last": 1796453522474,
    "cat": "vorrat",
    "deleted": true
   },
@@ -2765,25 +2476,6 @@
    "deposit": null,
    "updatedAt": 1792736019777
   },
-  "leberwurst|aldi|aldi|2026-10-23": {
-   "id": "leberwurst|aldi|aldi|2026-10-23",
-   "key": "leberwurst|aldi",
-   "name": "Leberwurst",
-   "detail": "Aldi",
-   "date": "2026-10-23",
-   "shop": "ALDI",
-   "price": 1.29,
-   "type": "normal",
-   "special": false,
-   "pack": {
-    "n": 1,
-    "size": 0.175,
-    "u": "kg"
-   },
-   "deposit": null,
-   "updatedAt": 1793647925783,
-   "deleted": true
-  },
   "rahmspinat|all seasons|aldi|2026-10-23": {
    "id": "rahmspinat|all seasons|aldi|2026-10-23",
    "key": "rahmspinat|all seasons",
@@ -2926,44 +2618,6 @@
    },
    "deposit": null,
    "updatedAt": 1792737548780
-  },
-  "salami|gut drei eichen herzhafte edelsalami geräuchert|ohne markt|2026-10-23": {
-   "id": "salami|gut drei eichen herzhafte edelsalami geräuchert|ohne markt|2026-10-23",
-   "key": "salami|gut drei eichen herzhafte edelsalami geräuchert",
-   "name": "Salami",
-   "detail": "Gut Drei Eichen Herzhafte Edelsalami geräuchert",
-   "date": "2026-10-23",
-   "shop": "ohne Markt",
-   "price": 1.39,
-   "type": "normal",
-   "special": false,
-   "pack": {
-    "n": 1,
-    "size": 0.15,
-    "u": "kg"
-   },
-   "deposit": null,
-   "updatedAt": 1793647808560,
-   "deleted": true
-  },
-  "schinken|gut drei eichen gut drei eichen koch-hinterschinken|aldi|2026-10-23": {
-   "id": "schinken|gut drei eichen gut drei eichen koch-hinterschinken|aldi|2026-10-23",
-   "key": "schinken|gut drei eichen gut drei eichen koch-hinterschinken",
-   "name": "Schinken",
-   "detail": "Gut Drei Eichen Gut drei Eichen Koch-Hinterschinken",
-   "date": "2026-10-23",
-   "shop": "ALDI",
-   "price": 1.59,
-   "type": "normal",
-   "special": false,
-   "pack": {
-    "n": 1,
-    "size": 0.2,
-    "u": "kg"
-   },
-   "deposit": null,
-   "updatedAt": 1793647685597,
-   "deleted": true
   },
   "wurst|güldenhof puten kochschinken|aldi|2026-10-23": {
    "id": "wurst|güldenhof puten kochschinken|aldi|2026-10-23",
@@ -3320,25 +2974,6 @@
    "deposit": null,
    "updatedAt": 1793209542592
   },
-  "salami|gut drei eichen herzhafte edelsalami geräuchert|aldi|2026-10-28": {
-   "id": "salami|gut drei eichen herzhafte edelsalami geräuchert|aldi|2026-10-28",
-   "key": "salami|gut drei eichen herzhafte edelsalami geräuchert",
-   "name": "Salami",
-   "detail": "Gut Drei Eichen Herzhafte Edelsalami geräuchert",
-   "date": "2026-10-28",
-   "shop": "ALDI",
-   "price": 1.39,
-   "type": "normal",
-   "special": false,
-   "pack": {
-    "n": 1,
-    "size": 0.15,
-    "u": "kg"
-   },
-   "deposit": null,
-   "updatedAt": 1793647808560,
-   "deleted": true
-  },
   "schokolade|baumkuchspitzen vollmilchschokolade|aldi|2026-10-28": {
    "id": "schokolade|baumkuchspitzen vollmilchschokolade|aldi|2026-10-28",
    "key": "schokolade|baumkuchspitzen vollmilchschokolade",
@@ -3356,82 +2991,6 @@
    },
    "deposit": null,
    "updatedAt": 1793209660442
-  },
-  "geflügel-paprikalyoner|güldenhof|aldi|2026-10-28": {
-   "id": "geflügel-paprikalyoner|güldenhof|aldi|2026-10-28",
-   "key": "geflügel-paprikalyoner|güldenhof",
-   "name": "Geflügel-Paprikalyoner",
-   "detail": "Güldenhof",
-   "date": "2026-10-28",
-   "shop": "ALDI",
-   "price": 0.89,
-   "type": "normal",
-   "special": false,
-   "pack": {
-    "n": 1,
-    "size": 0.2,
-    "u": "kg"
-   },
-   "deposit": null,
-   "updatedAt": 1793647746785,
-   "deleted": true
-  },
-  "schinkenlyoner|güldenhof|aldi|2026-10-28": {
-   "id": "schinkenlyoner|güldenhof|aldi|2026-10-28",
-   "key": "schinkenlyoner|güldenhof",
-   "name": "Schinkenlyoner",
-   "detail": "Güldenhof",
-   "date": "2026-10-28",
-   "shop": "ALDI",
-   "price": 0.89,
-   "type": "normal",
-   "special": false,
-   "pack": {
-    "n": 1,
-    "size": 0.2,
-    "u": "kg"
-   },
-   "deposit": null,
-   "updatedAt": 1793647609134,
-   "deleted": true
-  },
-  "hackfleisch|gemischt|aldi|2026-10-28": {
-   "id": "hackfleisch|gemischt|aldi|2026-10-28",
-   "key": "hackfleisch|gemischt",
-   "name": "Hackfleisch",
-   "detail": "gemischt",
-   "date": "2026-10-28",
-   "shop": "ALDI",
-   "price": 4.99,
-   "type": "normal",
-   "special": false,
-   "pack": {
-    "n": 1,
-    "size": 0.5,
-    "u": "kg"
-   },
-   "deposit": null,
-   "updatedAt": 1793648156644,
-   "deleted": true
-  },
-  "mettenden|willms schinkenmettwurst|aldi|2026-10-28": {
-   "id": "mettenden|willms schinkenmettwurst|aldi|2026-10-28",
-   "key": "mettenden|willms schinkenmettwurst",
-   "name": "Mettenden",
-   "detail": "Willms Schinkenmettwurst",
-   "date": "2026-10-28",
-   "shop": "ALDI",
-   "price": 3.59,
-   "type": "normal",
-   "special": false,
-   "pack": {
-    "n": 1,
-    "size": 0.5,
-    "u": "kg"
-   },
-   "deposit": null,
-   "updatedAt": 1793648222526,
-   "deleted": true
   },
   "frischei-waffeln|meine küchen welt frischei waffeln|aldi|2026-10-28": {
    "id": "frischei-waffeln|meine küchen welt frischei waffeln|aldi|2026-10-28",
@@ -3594,25 +3153,6 @@
    "deposit": null,
    "updatedAt": 1793647326242
   },
-  "hackfleisch|gemischt|aldi|2026-11-02": {
-   "id": "hackfleisch|gemischt|aldi|2026-11-02",
-   "key": "hackfleisch|gemischt",
-   "name": "Hackfleisch",
-   "detail": "gemischt",
-   "date": "2026-11-02",
-   "shop": "ALDI",
-   "price": 5.29,
-   "type": "normal",
-   "special": false,
-   "pack": {
-    "n": 1,
-    "size": 0.8,
-    "u": "kg"
-   },
-   "deposit": null,
-   "updatedAt": 1793648156644,
-   "deleted": true
-  },
   "wurst|güldenhof schinkenlyoner|aldi|2026-10-28": {
    "id": "wurst|güldenhof schinkenlyoner|aldi|2026-10-28",
    "key": "wurst|güldenhof schinkenlyoner",
@@ -3721,25 +3261,6 @@
    "deposit": null,
    "updatedAt": 1793647925783
   },
-  "fleisch|meine metzgerei hackfleisch gemischt|aldi|2026-10-28": {
-   "id": "fleisch|meine metzgerei hackfleisch gemischt|aldi|2026-10-28",
-   "key": "fleisch|meine metzgerei hackfleisch gemischt",
-   "name": "Fleisch",
-   "detail": "Meine Metzgerei Hackfleisch gemischt",
-   "date": "2026-10-28",
-   "shop": "ALDI",
-   "price": 4.99,
-   "type": "normal",
-   "special": false,
-   "pack": {
-    "n": 1,
-    "size": 0.5,
-    "u": "kg"
-   },
-   "deposit": null,
-   "updatedAt": 1793648712958,
-   "deleted": true
-  },
   "fleisch|meine metzgerei hackfleisch gemischt|aldi|2026-11-02": {
    "id": "fleisch|meine metzgerei hackfleisch gemischt|aldi|2026-11-02",
    "key": "fleisch|meine metzgerei hackfleisch gemischt",
@@ -3758,25 +3279,6 @@
    "deposit": null,
    "updatedAt": 1793648745704
   },
-  "wurst|willms mettenden / schinkenmettwurst|aldi|2026-10-28": {
-   "id": "wurst|willms mettenden / schinkenmettwurst|aldi|2026-10-28",
-   "key": "wurst|willms mettenden / schinkenmettwurst",
-   "name": "Wurst",
-   "detail": "Willms Mettenden / Schinkenmettwurst",
-   "date": "2026-10-28",
-   "shop": "ALDI",
-   "price": 3.59,
-   "type": "normal",
-   "special": false,
-   "pack": {
-    "n": 1,
-    "size": 0.5,
-    "u": "kg"
-   },
-   "deposit": null,
-   "updatedAt": 1793648328607,
-   "deleted": true
-  },
   "wurst|willms mettenden|aldi|2026-10-28": {
    "id": "wurst|willms mettenden|aldi|2026-10-28",
    "key": "wurst|willms mettenden",
@@ -3794,25 +3296,6 @@
    },
    "deposit": null,
    "updatedAt": 1793648328607
-  },
-  "fleisch|meine metzgerei hackfleisch gemischt klein|aldi|2026-11-02": {
-   "id": "fleisch|meine metzgerei hackfleisch gemischt klein|aldi|2026-11-02",
-   "key": "fleisch|meine metzgerei hackfleisch gemischt klein",
-   "name": "Fleisch",
-   "detail": "Meine Metzgerei Hackfleisch gemischt klein",
-   "date": "2026-11-02",
-   "shop": "ALDI",
-   "price": 4.99,
-   "type": "normal",
-   "special": false,
-   "pack": {
-    "n": 1,
-    "size": 0.5,
-    "u": "kg"
-   },
-   "deposit": null,
-   "updatedAt": 1793648745704,
-   "deleted": true
   },
   "fleisch|meine metzgerei hackfleisch gemischt xxl|aldi|2026-10-28": {
    "id": "fleisch|meine metzgerei hackfleisch gemischt xxl|aldi|2026-10-28",
@@ -7246,8 +6729,8 @@
    "browser": "Safari",
    "app": "Homebildschirm-App",
    "version": "v1.52",
-   "lastSeen": 1794925944992,
-   "updatedAt": 1794925944992
+   "lastSeen": 1796453523377,
+   "updatedAt": 1796453523377
   },
   "dmvxm39f61gaqz": {
    "firstSeen": 1793524486932,
