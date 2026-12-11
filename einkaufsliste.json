@@ -1,173 +1,8 @@
 {
  "app": "Einkaufsliste",
  "version": "v1.52",
- "savedAt": "2026-12-07T16:23:32.944Z",
+ "savedAt": "2026-12-11T19:10:00.454Z",
  "items": [
-  {
-   "id": "mw7mpnijaugw9s",
-   "name": "H-Milch 1,5%",
-   "detail": "Laktosefrei",
-   "qty": 30,
-   "unit": "",
-   "cat": "vorrat",
-   "note": "",
-   "offer": {
-    "shop": "ALDI",
-    "price": 0.79,
-    "from": "2026-11-09",
-    "until": "2026-11-14",
-    "type": "angebot",
-    "special": true,
-    "pack": {
-     "n": 1,
-     "size": 1
-    },
-    "deposit": null,
-    "regular": 1.09
-   },
-   "forStock": true,
-   "checked": true,
-   "updatedAt": 1794369441431,
-   "checkedAt": 1794369436398,
-   "stockAdded": 30,
-   "deleted": true
-  },
-  {
-   "id": "mw7mrn26ehlv0y",
-   "name": "Brötchen",
-   "detail": "Goldähren Krüstchen",
-   "qty": 2,
-   "unit": "Pck.",
-   "cat": "brot",
-   "note": "",
-   "offer": {
-    "shop": "ALDI",
-    "price": 1.79,
-    "type": "normal",
-    "special": false,
-    "pack": {
-     "n": 1,
-     "size": 0.48,
-     "u": "kg"
-    },
-    "deposit": null
-   },
-   "forStock": false,
-   "checked": true,
-   "updatedAt": 1794369441431,
-   "checkedAt": 1794321303107,
-   "deleted": true
-  },
-  {
-   "id": "mw7mrwd7ezlh41",
-   "name": "Brötchen",
-   "detail": "Goldähren Landbrötchen-Roggenbrötchen",
-   "qty": 1,
-   "unit": "Pck.",
-   "cat": "brot",
-   "note": "",
-   "offer": {
-    "shop": "ALDI",
-    "price": 1.29,
-    "type": "normal",
-    "special": false,
-    "pack": {
-     "n": 1,
-     "size": 0.56,
-     "u": "kg"
-    },
-    "deposit": null
-   },
-   "forStock": false,
-   "checked": true,
-   "updatedAt": 1794369441431,
-   "checkedAt": 1794321308404,
-   "deleted": true
-  },
-  {
-   "id": "mw7mrytk41x7l1",
-   "name": "Brötchen",
-   "detail": "Goldähren Sonntagsbrötchen",
-   "qty": 3,
-   "unit": "Pck.",
-   "cat": "brot",
-   "note": "",
-   "offer": {
-    "shop": "ALDI",
-    "price": 1.19,
-    "type": "normal",
-    "special": false,
-    "pack": {
-     "n": 1,
-     "size": 0.56,
-     "u": "kg"
-    },
-    "deposit": null
-   },
-   "forStock": false,
-   "checked": true,
-   "updatedAt": 1794369441431,
-   "checkedAt": 1794321313307,
-   "deleted": true
-  },
-  {
-   "id": "mw7mt9jycqfie5",
-   "name": "Mineralwasser",
-   "detail": "Miva Medium",
-   "qty": 2,
-   "unit": "Tray",
-   "cat": "getraenk",
-   "note": "",
-   "offer": {
-    "shop": "ALDI",
-    "price": 1.74,
-    "from": "",
-    "until": "",
-    "type": "normal",
-    "special": false,
-    "pack": {
-     "n": 6,
-     "size": 1.5
-    },
-    "deposit": 1.5,
-    "regular": null
-   },
-   "forStock": true,
-   "checked": true,
-   "updatedAt": 1794369441431,
-   "checkedAt": 1794321184399,
-   "stockAdded": 2,
-   "deleted": true
-  },
-  {
-   "id": "mw7vjfbnk4nzdv",
-   "name": "Spagethi",
-   "detail": "",
-   "qty": 2,
-   "unit": "",
-   "cat": "vorrat",
-   "note": "",
-   "offer": {
-    "shop": "ALDI",
-    "price": 0.69,
-    "from": "",
-    "until": "",
-    "type": "normal",
-    "special": false,
-    "pack": {
-     "n": 1,
-     "size": 0.5,
-     "u": "kg"
-    },
-    "deposit": null,
-    "regular": null
-   },
-   "forStock": false,
-   "checked": true,
-   "updatedAt": 1794369441431,
-   "checkedAt": 1794321187582,
-   "deleted": true
-  },
   {
    "id": "mwzwtc4x5sy09w",
    "name": "Coca Cola",
@@ -186,7 +21,7 @@
   "melita barista ganze bohnen": {
    "name": "Melita Barista Ganze Bohnen",
    "count": 2,
-   "last": 1796660612012,
+   "last": 1797016199679,
    "cat": "vorrat",
    "deleted": true
   },
@@ -6693,8 +6528,8 @@
    "browser": "Safari",
    "app": "Homebildschirm-App",
    "version": "v1.52",
-   "lastSeen": 1796660612905,
-   "updatedAt": 1796660612905
+   "lastSeen": 1797016200415,
+   "updatedAt": 1797016200415
   },
   "dmvin2gqiezawm": {
    "firstSeen": 1792618999868,
@@ -6816,9 +6651,9 @@
    "detail": "Laktosefrei",
    "cat": "vorrat",
    "unit": "",
-   "qty": 17,
+   "qty": 14,
    "min": 4,
-   "updatedAt": 1796470980888
+   "updatedAt": 1796660619137
   },
   "tomaten (dose)|aldi tomaten gehackt": {
    "key": "tomaten (dose)|aldi tomaten gehackt",
