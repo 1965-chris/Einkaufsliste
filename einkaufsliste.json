@@ -1,20 +1,20 @@
 {
  "app": "Einkaufsliste",
  "version": "v1.52",
- "savedAt": "2026-12-13T18:34:21.327Z",
+ "savedAt": "2026-12-13T18:34:43.073Z",
  "items": [
   {
    "id": "mwzwtc4x5sy09w",
    "name": "Coca Cola",
    "detail": "",
-   "qty": 3,
+   "qty": 6,
    "unit": "",
    "cat": "getraenk",
    "note": "",
    "offer": null,
    "forStock": true,
    "checked": false,
-   "updatedAt": 1795840085627
+   "updatedAt": 1797186881003
   }
  ],
  "favs": {
@@ -689,10 +689,10 @@
    "name": "Coca Cola",
    "detail": "",
    "cat": "getraenk",
-   "unit": "Tray",
+   "unit": "",
    "qty": 1,
    "on": true,
-   "updatedAt": 1792758597224
+   "updatedAt": 1797186881003
   },
   "pizza|thunfisch": {
    "name": "Pizza",
@@ -5974,7 +5974,7 @@
     "size": 1.25
    },
    "deposit": 1.5,
-   "updatedAt": 1795840077457
+   "updatedAt": 1797186881003
   },
   "h-milch 1,5%|laktosefrei": {
    "name": "H-Milch 1,5%",
