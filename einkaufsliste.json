@@ -1,7 +1,7 @@
 {
  "app": "Einkaufsliste",
  "version": "v1.52",
- "savedAt": "2026-12-15T16:21:32.794Z",
+ "savedAt": "2026-12-15T16:21:43.524Z",
  "items": [
   {
    "id": "mwzwtc4x5sy09w",
@@ -20,7 +20,7 @@
    "id": "mxotyqi2ds9vud",
    "name": "H-Milch 1,5%",
    "detail": "Bärenmarke HMilch 1,5%",
-   "qty": 10,
+   "qty": 12,
    "unit": "",
    "cat": "vorrat",
    "note": "",
@@ -40,7 +40,7 @@
    },
    "forStock": true,
    "checked": false,
-   "updatedAt": 1797346944938
+   "updatedAt": 1797351701155
   }
  ],
  "favs": {
@@ -6591,7 +6591,7 @@
     "size": 1
    },
    "deposit": null,
-   "updatedAt": 1797346944937
+   "updatedAt": 1797351701155
   }
  },
  "devices": {
