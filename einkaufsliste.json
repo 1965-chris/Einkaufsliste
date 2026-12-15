@@ -1,7 +1,7 @@
 {
  "app": "Einkaufsliste",
  "version": "v1.52",
- "savedAt": "2026-12-15T16:22:12.895Z",
+ "savedAt": "2026-12-15T16:22:22.957Z",
  "items": [
   {
    "id": "mwzwtc4x5sy09w",
@@ -14,9 +14,10 @@
    "offer": null,
    "forStock": true,
    "checked": true,
-   "updatedAt": 1797351706221,
+   "updatedAt": 1797351740581,
    "checkedAt": 1797351706221,
-   "stockAdded": 4
+   "stockAdded": 4,
+   "deleted": true
   },
   {
    "id": "mxotyqi2ds9vud",
@@ -42,9 +43,10 @@
    },
    "forStock": true,
    "checked": true,
-   "updatedAt": 1797351708473,
+   "updatedAt": 1797351740581,
    "checkedAt": 1797351708473,
-   "stockAdded": 12
+   "stockAdded": 12,
+   "deleted": true
   }
  ],
  "favs": {
@@ -5090,6 +5092,43 @@
    },
    "deposit": null,
    "updatedAt": 1794369441432
+  },
+  "k-mwzwtc4x5sy09w": {
+   "id": "k-mwzwtc4x5sy09w",
+   "date": "2026-12-15",
+   "name": "Coca Cola",
+   "detail": "",
+   "cat": "getraenk",
+   "qty": 4,
+   "unit": "",
+   "n": 4,
+   "shop": "Lidl",
+   "price": 5.94,
+   "est": true,
+   "type": "normal",
+   "pack": null,
+   "deposit": null,
+   "updatedAt": 1797351740581
+  },
+  "k-mxotyqi2ds9vud": {
+   "id": "k-mxotyqi2ds9vud",
+   "date": "2026-12-15",
+   "name": "H-Milch 1,5%",
+   "detail": "Bärenmarke HMilch 1,5%",
+   "cat": "vorrat",
+   "qty": 12,
+   "unit": "",
+   "n": 12,
+   "shop": "EDEKA",
+   "price": 0.88,
+   "est": false,
+   "type": "app",
+   "pack": {
+    "n": 1,
+    "size": 1
+   },
+   "deposit": null,
+   "updatedAt": 1797351740581
   }
  },
  "bonmap": {
