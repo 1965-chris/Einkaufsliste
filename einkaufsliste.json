@@ -1,7 +1,7 @@
 {
  "app": "Einkaufsliste",
  "version": "v1.52",
- "savedAt": "2026-12-15T15:00:05.092Z",
+ "savedAt": "2026-12-15T15:02:27.238Z",
  "items": [
   {
    "id": "mwzwtc4x5sy09w",
@@ -15,6 +15,32 @@
    "forStock": true,
    "checked": false,
    "updatedAt": 1797186881003
+  },
+  {
+   "id": "mxotyqi2ds9vud",
+   "name": "H-Milch 1,5%",
+   "detail": "Bärenmarke HMilch 1,5%",
+   "qty": 10,
+   "unit": "",
+   "cat": "vorrat",
+   "note": "",
+   "offer": {
+    "shop": "EDEKA",
+    "price": 0.88,
+    "from": "2026-12-14",
+    "until": "2026-12-19",
+    "type": "app",
+    "special": true,
+    "pack": {
+     "n": 1,
+     "size": 1
+    },
+    "deposit": null,
+    "regular": null
+   },
+   "forStock": true,
+   "checked": false,
+   "updatedAt": 1797346944938
   }
  ],
  "favs": {
@@ -672,6 +698,14 @@
    "cat": "vorrat",
    "unit": "",
    "last": 1794144882516
+  },
+  "h-milch 1,5%|bärenmarke hmilch 1,5%": {
+   "count": 1,
+   "name": "H-Milch 1,5%",
+   "detail": "Bärenmarke HMilch 1,5%",
+   "cat": "vorrat",
+   "unit": "",
+   "last": 1797346944938
   }
  },
  "stars": {
@@ -1039,14 +1073,16 @@
   "h-milch 1,5%": {
    "name": "H-Milch 1,5%",
    "variants": [
-    "Laktosefrei"
+    "Laktosefrei",
+    "HMilch 1,5%"
    ],
    "cat": "vorrat",
    "unit": "",
    "varAdd": {
-    "laktosefrei": 1791835551769
+    "laktosefrei": 1791835551769,
+    "hmilch 1,5%": 1797346944939
    },
-   "updatedAt": 1794130056523
+   "updatedAt": 1797346944939
   },
   "slipeinlagen": {
    "name": "Slipeinlagen",
@@ -3311,6 +3347,23 @@
    "deposit": null,
    "note": "Vergleichspreis",
    "updatedAt": 1794130110011
+  },
+  "h-milch 1,5%|bärenmarke hmilch 1,5%|edeka|2026-12-14": {
+   "id": "h-milch 1,5%|bärenmarke hmilch 1,5%|edeka|2026-12-14",
+   "key": "h-milch 1,5%|bärenmarke hmilch 1,5%",
+   "name": "H-Milch 1,5%",
+   "detail": "Bärenmarke HMilch 1,5%",
+   "date": "2026-12-14",
+   "shop": "EDEKA",
+   "price": 0.88,
+   "type": "app",
+   "special": true,
+   "pack": {
+    "n": 1,
+    "size": 1
+   },
+   "deposit": null,
+   "updatedAt": 1797346944937
   }
  },
  "brands": {
@@ -3571,6 +3624,16 @@
     "tk": 1
    },
    "updatedAt": 1793650214490
+  },
+  "bärenmarke": {
+   "name": "Bärenmarke",
+   "shops": {
+    "EDEKA": 1
+   },
+   "cats": {
+    "vorrat": 1
+   },
+   "updatedAt": 1797346944936
   }
  },
  "purchases": {
@@ -6516,6 +6579,19 @@
    },
    "deposit": null,
    "updatedAt": 1793650366252
+  },
+  "h-milch 1,5%|bärenmarke hmilch 1,5%": {
+   "name": "H-Milch 1,5%",
+   "detail": "Bärenmarke HMilch 1,5%",
+   "cat": "vorrat",
+   "unit": "",
+   "shop": "EDEKA",
+   "pack": {
+    "n": 1,
+    "size": 1
+   },
+   "deposit": null,
+   "updatedAt": 1797346944937
   }
  },
  "devices": {
