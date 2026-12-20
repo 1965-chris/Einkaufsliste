@@ -1,7 +1,7 @@
 {
  "app": "Einkaufsliste",
  "version": "v1.52",
- "savedAt": "2026-12-20T16:56:20.322Z",
+ "savedAt": "2026-12-20T16:56:33.640Z",
  "items": [
   {
    "id": "mwzwtc4x5sy09w",
@@ -71,9 +71,9 @@
     "deposit": null,
     "regular": 17.99
    },
-   "forStock": false,
+   "forStock": true,
    "checked": false,
-   "updatedAt": 1797785778119
+   "updatedAt": 1797785791266
   }
  ],
  "favs": {
