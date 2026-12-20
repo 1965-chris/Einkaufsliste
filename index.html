@@ -384,6 +384,10 @@ input,textarea,select,[contenteditable],.rawtext,.log{-webkit-user-select:text;u
       <span style="width:120px;font-size:14px;font-weight:600" id="sPriceLbl">Angebotspreis</span>
       <input class="field pricefield" id="sPrice" placeholder="€" inputmode="decimal" autocomplete="off">
     </div>
+    <div class="offerrow" style="align-items:center" id="sAppRow">
+      <span style="width:120px;font-size:14px;font-weight:600" id="sAppLbl">📱 mit App</span>
+      <input class="field pricefield" id="sApp" placeholder="optional €" inputmode="decimal" autocomplete="off">
+    </div>
     <div class="saving" id="sSaving"></div>
     <div id="sDates">
     <div class="offerrow" style="align-items:center">
@@ -697,7 +701,9 @@ input,textarea,select,[contenteditable],.rawtext,.log{-webkit-user-select:text;u
   </details>
   <details><summary>💶 Preise eintragen</summary>
     <p>Im Artikel-Fenster zuerst die Art wählen: <b>Normal</b>, <b>Angebot</b> oder <b>App</b>.</p>
-    <p><b>Preis</b> (oben) ist immer der normale Preis. Bei Angebot/App kommt darunter der <b>Angebotspreis</b> bzw. <b>App-Preis</b> und ein Zeitraum (von–bis). Bei „Normal“ gibt es kein Datum.</p>
+    <p><b>Preis</b> (oben) ist immer der normale Preis. Bei Angebot/App kommt ein Zeitraum (von–bis) dazu, bei „Normal“ gibt es kein Datum.</p>
+    <p><b>🏷 Angebot:</b> darunter der <b>Angebotspreis</b> und – falls es ihn gibt – der Preis <b>📱 mit App</b> (z. B. Lidl Plus: mit App noch günstiger). Beide werden getrennt im Preisverlauf gespeichert.</p>
+    <p><b>📱 App:</b> nur ein App-Preis ohne Angebot für alle.</p>
     <p><b>Markt wechseln</b> lädt automatisch den letzten Preis dieses Marktes.</p>
     <p><b>Größe &amp; Pfand:</b> Packungsgröße in g, kg, ml, l oder Stk – daraus rechnet die App Preis pro kg/l/Stück. Pfand wird extra gemerkt.</p>
     <p>Marke, Markt und Größe bleiben auch ohne Preis gespeichert.</p>
@@ -836,7 +842,7 @@ if (!Array.prototype.flat) Array.prototype.flat = function () { return [].concat
 if (!Array.prototype.flatMap) Array.prototype.flatMap = function (f) { return [].concat.apply([], this.map(f)); };
 
 'use strict';
-const APP_VERSION = 'v1.52';
+const APP_VERSION = 'v1.53';
 const DATA_FILE = 'einkaufsliste.json';
 const LS_DATA = 'ekl-data', LS_CFG = 'ekl-cfg', LS_LOG = 'ekl-log', LS_TAB = 'ekl-tab';
 const TOMBSTONE_DAYS = 30;
@@ -1054,6 +1060,7 @@ function lineFactor(i) { return ['g', 'kg', 'ml', 'l'].includes(i.unit) ? 1 : (i
 function offerText(o) {
   let parts = [o.shop, fmtPrice(o.price)].filter(Boolean).join(' ');
   if (o.regular > 0 && o.price != null && o.regular > o.price) parts += ' statt ' + fmtPrice(o.regular) + ' (−' + Math.round((1 - o.price / o.regular) * 100) + ' %)';
+  if (o.app > 0 && o.price != null && o.app < o.price) parts += ' · 📱 mit App ' + fmtPrice(o.app);
   if (depositOf(o)) parts += ' + ' + fmtPrice(o.deposit) + ' Pfand';
   const pl = perLitre(o.price, o.pack); if (pl != null) parts += ' · ' + fmtPerLitre(pl, packUnit(o.pack));
   let when = '';
@@ -1482,6 +1489,7 @@ function archivePurchase(it, force = true, d = data) {
   const at = it.checkedAt || it.updatedAt || now();
   let shop = o.shop || (force && shopFilter && shopFilter !== NO_SHOP ? shopFilter : '');
   let price = o.price != null ? o.price : null, type = o.price != null ? offerType(o) : 'normal', est = false;
+  if (price != null && o.app > 0 && o.app < price) { price = o.app; type = 'app'; }   // App-Bonus genutzt
   if (price == null) { const lp = lastKnownPrice(keyOf(it.name, it.detail), shop); if (lp) { price = lp.price; est = true; if (!shop) shop = lp.shop; } }
   const n = WEIGHT_UNITS.includes(it.unit) ? 1 : (it.qty || 1);
   d.purchases[id] = { id, date: ymd(new Date(at)), name: it.name, detail: it.detail || '', cat: it.cat || guessCat(it.name), qty: it.qty || 1, unit: it.unit || '', n,
@@ -2241,7 +2249,7 @@ function openItemSheet(mode, src) {
   setType('s', o.shop || o.price != null ? offerType(o) : (mode === 'often' || mode === 'article' ? 'normal' : 'angebot'));
   writePack('s', o.pack || null, o.deposit);
   $('sPackBox').open = !!(o.pack || o.deposit) || $('sCat').value === 'getraenk';
-  $('sShop').value = o.shop || ''; writePrices('s', getType('s'), o.price, o.regular); $('sFrom').value = o.from || ''; $('sUntil').value = o.until || '';
+  $('sShop').value = o.shop || ''; writePrices('s', getType('s'), o.price, o.regular, o.app); $('sFrom').value = o.from || ''; $('sUntil').value = o.until || '';
   renderShops();
   $('sBtnsAdd').style.display = mode === 'add' ? 'block' : 'none';
   $('sBtnsEdit').style.display = mode === 'edit' ? 'flex' : 'none';
@@ -2512,12 +2520,12 @@ function renderShops() {
 }
 function sheetOffer() {
   const shop = $('sShop').value.trim();
-  const { type, price, regular } = readPrices('s');
+  const { type, price, regular, app } = readPrices('s');
   let from = $('sFrom').value, until = $('sUntil').value;
   if (from && until && from > until) [from, until] = [until, from];
   if (type === 'normal') { from = ''; until = ''; }
   const pack = readPack('s'), deposit = parsePrice($('sDeposit').value);
-  return (shop || price != null) ? { shop, price, from, until, type, special: type !== 'normal', pack, deposit: deposit || null, regular } : null;
+  return (shop || price != null) ? { shop, price, from, until, type, special: type !== 'normal', pack, deposit: deposit || null, regular, app: app || null } : null;
 }
 // letzter bekannter Preis eines Artikels bei einem Markt (Normalpreis bevorzugt)
 function lastShopPrice(key, shop) {
@@ -2547,27 +2555,40 @@ $('sShops').addEventListener('click', e => {
   renderShops(); renderBrands();   // Markt steht oben – nicht mehr zum Preisfeld springen
 });
 $('sShop').addEventListener('input', () => { renderShops(); renderBrands(); });
-$('sOfferClear').onclick = () => { $('sShop').value = ''; $('sPrice').value = ''; $('sRegular').value = ''; $('sFrom').value = ''; $('sUntil').value = ''; setType('s', 'angebot'); writePack('s', null, null); renderShops(); };
+$('sOfferClear').onclick = () => { $('sShop').value = ''; $('sPrice').value = ''; $('sApp').value = ''; $('sRegular').value = ''; $('sFrom').value = ''; $('sUntil').value = ''; setType('s', 'angebot'); writePack('s', null, null); renderShops(); };
 
 /* Preisart-Umschalter und Gebinde/Pfand – für Artikel- und Preisfenster */
 const TYPE_SHORT = { normal: 'Normal', angebot: '🏷 Angebot', app: '📱 App' };
 function typeSegHtml(px) { return `<div class="seg typeseg" id="${px}Type">${PRICE_TYPES.map(([v]) => `<button type="button" data-type="${v}">${TYPE_SHORT[v]}</button>`).join('')}</div>`; }
 /* Preisfelder: oben immer der normale Preis, darunter Angebots- bzw. App-Preis */
-function writePrices(px, type, price, regular) {
+// Eigenes App-Feld (nur im Artikel-Fenster): Angebotspreis und App-Preis sind zwei verschiedene Preise –
+// bei „Angebot“ ist der App-Preis der zusätzliche Bonus mit App, bei „App“ ein reiner App-Preis ohne Angebot.
+function hasAppField(px) { return !!$(px + 'App'); }
+function writePrices(px, type, price, regular, app) {
   setType(px, type);
-  if (type === 'normal') { $(px + 'Regular').value = fmtPriceInput(nz(price, null)); $(px + 'Price').value = ''; }
-  else { $(px + 'Regular').value = fmtPriceInput(nz(regular, null)); $(px + 'Price').value = fmtPriceInput(nz(price, null)); }
+  const A = hasAppField(px) ? $(px + 'App') : null;
+  if (type === 'normal') { $(px + 'Regular').value = fmtPriceInput(nz(price, null)); $(px + 'Price').value = ''; if (A) A.value = ''; }
+  else if (type === 'app' && A) { $(px + 'Regular').value = fmtPriceInput(nz(regular, null)); $(px + 'Price').value = ''; A.value = fmtPriceInput(nz(price, null)); }
+  else { $(px + 'Regular').value = fmtPriceInput(nz(regular, null)); $(px + 'Price').value = fmtPriceInput(nz(price, null)); if (A) A.value = fmtPriceInput(nz(app, null)); }
   updateSaving(px); if ($(px + 'PackInfo')) updatePackInfo(px);
 }
 function readPrices(px) {
-  let type = getType(px), price, regular = parsePrice($(px + 'Regular').value);
+  let type = getType(px), price, app = null, regular = parsePrice($(px + 'Regular').value);
+  const A = hasAppField(px) ? parsePrice($(px + 'App').value) : null;
   if (type === 'normal') { price = regular; regular = null; }
   else {
-    price = parsePrice($(px + 'Price').value);
+    if (type === 'app' && hasAppField(px)) price = A;
+    else {
+      price = parsePrice($(px + 'Price').value);
+      if (type === 'angebot' && A != null) {
+        if (price == null) { price = A; type = 'app'; }          // nur App-Preis eingetragen
+        else if (A < price) app = A;                             // App-Bonus zusätzlich zum Angebot
+      }
+    }
     if (price == null && regular != null) { price = regular; regular = null; type = 'normal'; }   // nur Normalpreis eingetragen
   }
   if (regular != null && !(price != null && regular > price)) regular = null;
-  return { type, price, regular };
+  return { type, price, regular, app };
 }
 function packBoxHtml(px) {
   return `<details class="packbox" id="${px}PackBox"><summary>📦 Packungsgröße & Pfand</summary>
@@ -2585,8 +2606,14 @@ function setType(px, v) {
   $(px + 'Type').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.type === v));
   if ($(px + 'Dates')) $(px + 'Dates').style.display = v === 'normal' ? 'none' : '';
   if ($(px + 'PriceRow')) {
-    $(px + 'PriceRow').style.display = v === 'normal' ? 'none' : '';
+    const af = hasAppField(px);
+    $(px + 'PriceRow').style.display = v === 'normal' || (v === 'app' && af) ? 'none' : '';
     $(px + 'PriceLbl').textContent = v === 'app' ? 'App-Preis' : 'Angebotspreis';
+    if (af) {
+      $(px + 'AppRow').style.display = v === 'normal' ? 'none' : '';
+      $(px + 'AppLbl').textContent = v === 'app' ? '📱 App-Preis' : '📱 mit App';
+      $(px + 'App').placeholder = v === 'app' ? '€' : 'optional €';
+    }
     $(px + 'RegularLbl').textContent = v === 'normal' ? 'Preis' : 'Preis (normal)';
     if (typeof updateSaving === 'function') updateSaving(px);
     if ($(px + 'PackInfo') && typeof updatePackInfo === 'function') updatePackInfo(px);
@@ -2686,7 +2713,7 @@ function sheetSummaryRows() {
   const qty = clampQty($('sQty').value) + ' ' + (unitOpt ? unitOpt.text : '');
   const pr = readPrices('s'), type = pr.type, from = $('sFrom').value, until = $('sUntil').value;
   const pack = readPack('s'), dep = parsePrice($('sDeposit').value), note = $('sNote').value.trim();
-  const priceTxt = pr.price == null ? '' : (type === 'normal' ? fmtPrice(pr.price) : `${fmtPrice(pr.price)} ${type === 'app' ? '📱 App-Preis' : '🏷 Angebot'}${pr.regular ? ' (statt ' + fmtPrice(pr.regular) + ')' : ''}`);
+  const priceTxt = pr.price == null ? '' : (type === 'normal' ? fmtPrice(pr.price) : `${fmtPrice(pr.price)} ${type === 'app' ? '📱 App-Preis' : '🏷 Angebot'}${pr.app ? ' · 📱 mit App ' + fmtPrice(pr.app) : ''}${pr.regular ? ' (statt ' + fmtPrice(pr.regular) + ')' : ''}`);
   const fmtD = d => d ? d.split('-').reverse().join('.') : '';
   const per = pack && pr.price != null ? perLitre(pr.price, pack) : null;
   return [
@@ -3283,8 +3310,15 @@ function recordPrice(name, detail, offer, dateOverride) {
   const pack = offer.pack || null, deposit = offer.deposit > 0 ? offer.deposit : null;
   const prev = data.prices[id];
   if (prev && !prev.deleted && prev.price === offer.price && offerType(prev) === type && prev.shop === offer.shop
-      && JSON.stringify(prev.pack || null) === JSON.stringify(pack) && (prev.deposit || null) === deposit) return;
+      && JSON.stringify(prev.pack || null) === JSON.stringify(pack) && (prev.deposit || null) === deposit
+      && ((data.prices[id + '|app'] && !data.prices[id + '|app'].deleted ? data.prices[id + '|app'].price : null) === (type === 'angebot' && offer.app > 0 && offer.app < offer.price ? offer.app : null))) return;
   data.prices[id] = { id, key, name, detail, date, shop: offer.shop, price: offer.price, type, special, pack, deposit, updatedAt: now() };
+  // App-Bonus zum Angebot als eigener 📱 App-Preis in den Verlauf
+  const aid = id + '|app', ap = data.prices[aid];
+  if (offer.app > 0 && type === 'angebot' && offer.app < offer.price) {
+    if (!(ap && !ap.deleted && ap.price === offer.app))
+      data.prices[aid] = { id: aid, key, name, detail, date, shop: offer.shop, price: offer.app, type: 'app', special: true, pack, deposit, note: 'mit App', updatedAt: now() };
+  } else if (ap && !ap.deleted) { ap.deleted = true; ap.updatedAt = now(); }
   // Vergleichspreis („statt“) als Normalpreis in den Verlauf
   if (offer.regular > 0 && special) {
     const rid = id + '|statt', rp = data.prices[rid];
@@ -3857,11 +3891,14 @@ function packCountUnit(p) {
 }
 /* Saving-Anzeige */
 function updateSaving(px) {
-  const p = parsePrice($(px + 'Price').value), r = parsePrice($(px + 'Regular').value);
   if (getType(px) === 'normal') { $(px + 'Saving').textContent = ''; return; }
-  $(px + 'Saving').textContent = p != null && r != null && r > p ? `💰 spart ${fmtPrice(r - p)} (−${Math.round((1 - p / r) * 100)} %)` : '';
+  const pr = readPrices(px), r = pr.regular, p = pr.price;
+  const sv = (a, b) => `${fmtPrice(a - b)} (−${Math.round((1 - b / a) * 100)} %)`;
+  let t = p != null && r != null && r > p ? '💰 spart ' + sv(r, p) : '';
+  if (pr.app != null) t += (t ? ' · ' : '') + `📱 mit App ${fmtPrice(pr.app)}` + (r != null && r > pr.app ? ' – spart ' + sv(r, pr.app) : ' – noch ' + fmtPrice(p - pr.app) + ' günstiger');
+  $(px + 'Saving').textContent = t;
 }
-['s', 'r'].forEach(px => [px + 'Price', px + 'Regular'].forEach(id => $(id).addEventListener('input', () => updateSaving(px))));
+['s', 'r'].forEach(px => [px + 'Price', px + 'Regular', px + 'App'].filter(id => $(id)).forEach(id => $(id).addEventListener('input', () => updateSaving(px))));
 
 /* Artikel aus erkannten Zeilen vorschlagen */
 function suggestArticle(lines) {
@@ -4592,6 +4629,13 @@ $('rApply').onclick = () => {
 
 /* ---------- Info & Versionen ---------- */
 const CHANGELOG = [
+  ['v1.53', '20.12.2026', [
+    'Fehler behoben: Angebotspreis und App-Preis waren dasselbe Feld – wer das eine eintrug, hatte automatisch auch das andere',
+    'Bei 🏷 Angebot gibt es jetzt zusätzlich das Feld „📱 mit App“ für den App-Bonus (z. B. Lidl Plus) – Angebotspreis bleibt unverändert',
+    '📱 App allein = reiner App-Preis ohne Angebot',
+    'Liste, Angebote und Zusammenfassung zeigen beide Preise: „1,99 € · 📱 mit App 1,79 €“',
+    'Preisverlauf speichert Angebots- und App-Preis getrennt; beim Abhaken zählt der App-Preis'
+  ]],
   ['v1.52', '28.10.2026', [
     'Fehler behoben: Einkäufe behielten falsches Pfand, wenn es beim Artikel später korrigiert wurde (z. B. Preis versehentlich ins Pfand-Feld getippt) – wird jetzt automatisch bereinigt',
     'Warnung im Artikel-Fenster, wenn Pfand eingetragen ist, aber der Artikel kein Getränk ist oder das Pfand so hoch wie der Preis ist',
