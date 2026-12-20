@@ -1,7 +1,7 @@
 {
  "app": "Einkaufsliste",
  "version": "v1.53",
- "savedAt": "2026-12-20T17:06:28.509Z",
+ "savedAt": "2026-12-20T17:07:08.913Z",
  "items": [
   {
    "id": "mwzwtc4x5sy09w",
@@ -58,10 +58,10 @@
    "note": "",
    "offer": {
     "shop": "EDEKA",
-    "price": 9.99,
+    "price": 10.99,
     "from": "2026-12-21",
     "until": "2026-12-26",
-    "type": "app",
+    "type": "angebot",
     "special": true,
     "pack": {
      "n": 1,
@@ -69,11 +69,12 @@
      "u": "kg"
     },
     "deposit": null,
-    "regular": 17.99
+    "regular": 17.99,
+    "app": 9.99
    },
    "forStock": true,
    "checked": false,
-   "updatedAt": 1797785791266
+   "updatedAt": 1797786426014
   }
  ],
  "favs": {
@@ -3405,8 +3406,8 @@
    "detail": "",
    "date": "2026-12-21",
    "shop": "EDEKA",
-   "price": 9.99,
-   "type": "app",
+   "price": 10.99,
+   "type": "angebot",
    "special": true,
    "pack": {
     "n": 1,
@@ -3414,7 +3415,7 @@
     "u": "kg"
    },
    "deposit": null,
-   "updatedAt": 1797785778119
+   "updatedAt": 1797786426015
   },
   "melita bella crema ganze bohnen||edeka|2026-12-21|statt": {
    "id": "melita bella crema ganze bohnen||edeka|2026-12-21|statt",
@@ -3434,6 +3435,25 @@
    "deposit": null,
    "note": "Vergleichspreis",
    "updatedAt": 1797785778119
+  },
+  "melita bella crema ganze bohnen||edeka|2026-12-21|app": {
+   "id": "melita bella crema ganze bohnen||edeka|2026-12-21|app",
+   "key": "melita bella crema ganze bohnen|",
+   "name": "Melita Bella Crema Ganze Bohnen",
+   "detail": "",
+   "date": "2026-12-21",
+   "shop": "EDEKA",
+   "price": 9.99,
+   "type": "app",
+   "special": true,
+   "pack": {
+    "n": 1,
+    "size": 1,
+    "u": "kg"
+   },
+   "deposit": null,
+   "note": "mit App",
+   "updatedAt": 1797786426015
   }
  },
  "brands": {
@@ -5719,7 +5739,7 @@
     "u": "kg"
    },
    "deposit": null,
-   "updatedAt": 1797785778084
+   "updatedAt": 1797786426014
   },
   "reiniger|sagrotan hygiene spray": {
    "name": "Reiniger",
