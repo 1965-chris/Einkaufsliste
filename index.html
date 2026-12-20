@@ -263,6 +263,23 @@ button,.btn,.chip{-webkit-user-select:none;user-select:none;-webkit-touch-callou
 /* iPhone: Beschriftungen und Hinweise nicht versehentlich markieren – nur Eingabefelder bleiben markierbar */
 body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 input,textarea,select,[contenteditable],.rawtext,.log{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+/* Angebot in Zeilen */
+.offer .ol{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;line-height:1.35}
+.offer .ohead{font-weight:600}
+.offer .om{opacity:.8;font-weight:400}
+.offer .op{font-size:14px}
+.offer s{opacity:.65}
+.offer .odisc{font-weight:600;font-size:11px;background:rgba(255,255,255,.6);border-radius:6px;padding:0 5px}
+.offer .ol>*{white-space:nowrap}
+.offer .oapp{margin-top:1px}
+.offer{padding:5px 10px;display:block;max-width:100%}
+.offer.old{text-decoration:none}
+.offer.old .op,.offer.old .ohead span:first-child{text-decoration:line-through}
+/* Hinweis neue Version */
+.updbar{position:fixed;left:12px;right:12px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:30;display:flex;align-items:center;gap:10px;
+  background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;box-shadow:0 6px 24px rgba(0,0,0,.18);font-weight:600;font-size:15px}
+.updbar span{flex:1;min-width:0}
+.updbar .btn{flex:none;padding:9px 14px;margin:0}
 /* Pfand / Leergut */
 .pfandbox{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin-top:8px}
 .pfandbox>div{flex:1;min-width:0;font-size:14px}
@@ -326,6 +343,7 @@ input,textarea,select,[contenteditable],.rawtext,.log{-webkit-user-select:text;u
 <!-- PREISE -->
 <section class="view" id="v-preise"><main id="priceMain"></main></section>
 
+<div id="updBar" class="updbar" style="display:none"><span id="updText">🆕 Neue Version ist da</span><button class="btn primary" id="updGo">Jetzt laden</button></div>
 <nav id="tabs">
   <button data-tab="liste" class="on"><b>🧾</b>Liste</button>
   <button data-tab="artikel"><b>📚</b>Artikel</button>
@@ -759,7 +777,7 @@ input,textarea,select,[contenteditable],.rawtext,.log{-webkit-user-select:text;u
     <p><b>📱 Angemeldete Geräte</b> in ⚙︎ zeigt, welche Handys zuletzt synchronisiert haben.</p>
   </details>
   <details><summary>🛠 Probleme lösen</summary>
-    <p><b>Neue Version kommt nicht an:</b> App ganz schließen und neu öffnen. Bei ℹ️ steht die installierte Version.</p>
+    <p><b>Neue Version:</b> Die App prüft beim Öffnen von selbst und zeigt unten „🆕 Neue Version ist da – Jetzt laden“. Von Hand: ℹ️ → „🔄 Nach Update suchen“. Bei ℹ️ steht auch die installierte Version.</p>
     <p><b>Sync-Fehler / keine Verbindung:</b> Internet prüfen; ⚙︎ → „Verbindung testen“. Steht dort ein Uhrzeit-Hinweis: Datum &amp; Uhrzeit des Handys auf „Automatisch“ stellen (wichtig beim alten iPhone ohne SIM).</p>
     <p><b>Token abgelaufen:</b> Auf GitHub einen neuen erstellen und in ⚙︎ eintragen – dann per „Einrichtung übertragen“ an die anderen Geräte.</p>
     <p><b>Versehentlich gelöscht:</b> Direkt danach auf „Rückgängig“ in der Meldung unten tippen.</p>
@@ -780,7 +798,8 @@ input,textarea,select,[contenteditable],.rawtext,.log{-webkit-user-select:text;u
   <select class="field" id="verSelect"></select>
   <div class="hint" id="verDate" style="margin-top:8px"></div>
   <ul class="changes" id="verChanges"></ul>
-  <div class="row"><button class="btn" id="infoHelp">❓ Hilfe öffnen</button></div>
+  <div class="row"><button class="btn" id="infoHelp">❓ Hilfe öffnen</button><button class="btn" id="infoUpd">🔄 Nach Update suchen</button></div>
+  <div class="hint" id="updInfo" style="text-align:center"></div>
   <div class="credit">Entwickelt von <b>Christian Mättig</b><br>in Kooperation mit <b>Claude</b> (Anthropic)</div>
   <div class="row"><button class="btn primary" data-close>Schließen</button></div>
 </div>
@@ -842,7 +861,7 @@ if (!Array.prototype.flat) Array.prototype.flat = function () { return [].concat
 if (!Array.prototype.flatMap) Array.prototype.flatMap = function (f) { return [].concat.apply([], this.map(f)); };
 
 'use strict';
-const APP_VERSION = 'v1.53';
+const APP_VERSION = 'v1.54';
 const DATA_FILE = 'einkaufsliste.json';
 const LS_DATA = 'ekl-data', LS_CFG = 'ekl-cfg', LS_LOG = 'ekl-log', LS_TAB = 'ekl-tab';
 const TOMBSTONE_DAYS = 30;
@@ -1057,6 +1076,28 @@ function fmtPerLitre(v, u) { return v == null ? '' : v.toLocaleString('de-DE', {
 function depositOf(o) { return o && o.deposit > 0 ? o.deposit : 0; }
 function lineFactor(i) { return ['g', 'kg', 'ml', 'l'].includes(i.unit) ? 1 : (i.qty || 1); }
 
+function offerEff(o) { return o && o.app > 0 && o.price != null && o.app < o.price ? o.app : (o ? o.price : null); }   // bezahlter Preis (mit App-Bonus)
+function offerWhen(o) {
+  if (o.from && o.until) return fmtDay(o.from) + '–' + fmtDay(o.until);
+  if (o.until) return 'bis ' + fmtDay(o.until, true);
+  if (o.from) return 'ab ' + fmtDay(o.from, true);
+  return '';
+}
+// Angebot übersichtlich in Zeilen: Markt + Zeitraum · Preis statt Normalpreis −% · mit App · Grundpreis/Pfand
+function offerHtml(o, icon, expired) {
+  const hasReg = o.regular > 0 && o.price != null && o.regular > o.price;
+  const hasApp = o.app > 0 && o.price != null && o.app < o.price;
+  const when = offerWhen(o);
+  const pl = perLitre(o.price, o.pack);
+  const meta = [hasReg ? 'statt ' + fmtPrice(o.regular) : '', pl != null ? fmtPerLitre(pl, packUnit(o.pack)) : '', depositOf(o) ? '+ ' + fmtPrice(o.deposit) + ' Pfand' : ''].filter(Boolean).join(' · ');
+  if (!hasReg && !hasApp && !when) {   // einfacher Preis: eine Zeile
+    return `<div class="ol"><span>${icon} ${esc([o.shop, fmtPrice(o.price)].filter(Boolean).join(' '))}</span>${meta ? `<span class="om">${esc(meta)}</span>` : ''}${expired ? '<span class="om">abgelaufen</span>' : ''}</div>`;
+  }
+  return `<div class="ol ohead"><span>${icon} ${esc(o.shop || 'Angebot')}</span>${when ? `<span class="om">${esc(when)}${expired ? ' · abgelaufen' : ''}</span>` : expired ? '<span class="om">abgelaufen</span>' : ''}</div>`
+    + (o.price != null ? `<div class="ol"><b class="op">${esc(fmtPrice(o.price))}</b>${hasReg ? `<span class="odisc">−${Math.round((1 - o.price / o.regular) * 100)} %</span>` : ''}</div>` : '')
+    + (hasApp ? `<div class="ol oapp"><span>📱 mit App <b class="op">${esc(fmtPrice(o.app))}</b></span></div>` : '')
+    + (meta ? `<div class="ol om">${esc(meta)}</div>` : '');
+}
 function offerText(o) {
   let parts = [o.shop, fmtPrice(o.price)].filter(Boolean).join(' ');
   if (o.regular > 0 && o.price != null && o.regular > o.price) parts += ' statt ' + fmtPrice(o.regular) + ' (−' + Math.round((1 - o.price / o.regular) * 100) + ' %)';
@@ -1564,8 +1605,7 @@ function itemHtml(i) {
   const o = offerOf(i);
   const ot = offerType(o);
   const state = !o ? '' : offerExpired(o) ? ' old' : offerUpcoming(o) ? ' soon' : (ot === 'normal' ? ' plain' : ot === 'app' ? ' app' : '');
-  const suffix = offerExpired(o) ? ' (abgelaufen)' : '';
-  const offer = o ? `<div class="offer${state}">${offerUpcoming(o) ? '🕒' : ot === 'normal' ? '🏪' : ot === 'app' ? '📱' : '🏷'} ${esc(offerText(o))}${esc(suffix)}</div>` : '';
+  const offer = o ? `<div class="offer${state}">${offerHtml(o, offerUpcoming(o) ? '🕒' : ot === 'normal' ? '🏪' : ot === 'app' ? '📱' : '🏷', offerExpired(o))}</div>` : '';
   const q = qtyLabel(i);
   return `<div class="item${i.checked ? ' done' : ''}" data-id="${i.id}">
     <button class="check" data-act="toggle" aria-label="abhaken">${i.checked ? '✓' : ''}</button>
@@ -1593,9 +1633,10 @@ function renderList() {
       shops.forEach(s => {
         const list = groups[s].sort(byCat);
         const sum = list.reduce((t, i) => { const o = offerOf(i); return t + (o && o.price != null && s !== NO_SHOP ? o.price * lineFactor(i) : 0); }, 0);
+        const sumApp = list.reduce((t, i) => { const o = offerOf(i); return t + (o && o.price != null && s !== NO_SHOP ? offerEff(o) * lineFactor(i) : 0); }, 0);
         const dep = s === NO_SHOP ? 0 : list.reduce((t, i) => t + depositOf(offerOf(i)) * lineFactor(i), 0);
         const title = s === NO_SHOP ? '🛒 Ohne Händler' : '🏪 ' + s;
-        html += `<section class="group"><h2>${esc(title)}<span class="sub">${list.length} Artikel${sum ? ' · ' + esc(fmtPrice(sum)) : ''}${dep ? ' + ' + esc(fmtPrice(dep)) + ' Pfand' : ''}</span></h2><div class="list">${list.map(itemHtml).join('')}</div></section>`;
+        html += `<section class="group"><h2>${esc(title)}<span class="sub">${list.length} Artikel${sum ? ' · ' + esc(fmtPrice(sum)) : ''}${sumApp < sum - 0.004 ? ' · 📱 ' + esc(fmtPrice(sumApp)) : ''}${dep ? ' + ' + esc(fmtPrice(dep)) + ' Pfand' : ''}</span></h2><div class="list">${list.map(itemHtml).join('')}</div></section>`;
       });
     } else {
       const groups = {};
@@ -2113,8 +2154,9 @@ function renderOffers() {
       const rows = byShop[s];
       const sum = rows.reduce((t, r) => t + (r.o.price != null ? r.o.price * lineFactor(r.i) : 0), 0);
       const dep = rows.reduce((t, r) => t + depositOf(r.o) * lineFactor(r.i), 0);
-      return `<div class="shopcard"><span class="sum">${sum ? fmtPrice(sum) : ''}${dep ? `<span class="pmeta">+ ${fmtPrice(dep)} Pfand</span>` : ''}</span><b>${esc(s)}</b> <span class="hint">· ${rows.length} Artikel</span>
-        <ul>${rows.map(r => `<li>${esc(qtyLabel(r.i) ? qtyLabel(r.i) + ' ' : '')}${esc(r.i.name)}${r.i.detail ? ' – ' + esc(r.i.detail) : ''}${r.o.price != null ? ' · ' + esc(fmtPrice(r.o.price)) : ''}${offerType(r.o) === 'app' ? ' 📱' : ''}</li>`).join('')}</ul></div>`;
+      const sumApp = rows.reduce((t, r) => t + (r.o.price != null ? offerEff(r.o) * lineFactor(r.i) : 0), 0);
+      return `<div class="shopcard"><span class="sum">${sum ? fmtPrice(sum) : ''}${sumApp < sum - 0.004 ? `<span class="pmeta">📱 mit App ${fmtPrice(sumApp)}</span>` : ''}${dep ? `<span class="pmeta">+ ${fmtPrice(dep)} Pfand</span>` : ''}</span><b>${esc(s)}</b> <span class="hint">· ${rows.length} Artikel</span>
+        <ul>${rows.map(r => `<li>${esc(qtyLabel(r.i) ? qtyLabel(r.i) + ' ' : '')}${esc(r.i.name)}${r.i.detail ? ' – ' + esc(r.i.detail) : ''}${r.o.price != null ? ' · ' + esc(fmtPrice(r.o.price)) : ''}${offerType(r.o) === 'app' ? ' 📱' : ''}${offerEff(r.o) < r.o.price ? ' · 📱 ' + esc(fmtPrice(offerEff(r.o))) : ''}</li>`).join('')}</ul></div>`;
     }).join('')}</div></section>` + html;
   }
   if (open.length) {
@@ -4629,6 +4671,12 @@ $('rApply').onclick = () => {
 
 /* ---------- Info & Versionen ---------- */
 const CHANGELOG = [
+  ['v1.54', '20.12.2026', [
+    'Angebote auf der Liste übersichtlicher: Markt und Zeitraum, darunter Preis mit durchgestrichenem Normalpreis, dann „📱 mit App“ in eigener Zeile',
+    'Summe je Händler zeigt zusätzlich den Betrag mit App',
+    'Neu: Hinweis „🆕 Neue Version ist da – Jetzt laden“ – die App prüft beim Öffnen, beim Zurückkehren und alle 30 Minuten',
+    'ℹ️ Info: Knopf „🔄 Nach Update suchen“'
+  ]],
   ['v1.53', '20.12.2026', [
     'Fehler behoben: Angebotspreis und App-Preis waren dasselbe Feld – wer das eine eintrug, hatte automatisch auch das andere',
     'Bei 🏷 Angebot gibt es jetzt zusätzlich das Feld „📱 mit App“ für den App-Bonus (z. B. Lidl Plus) – Angebotspreis bleibt unverändert',
@@ -4997,6 +5045,44 @@ $('helpSearch').oninput = helpFilter;
   document.head.appendChild(link);
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 })();
+
+/* ---------- Neue Version: beim Öffnen, beim Zurückkehren in die App und alle 30 Minuten prüfen ---------- */
+function verNum(v) { const m = String(v || '').match(/(\d+)\.(\d+)/); return m ? +m[1] * 1000 + +m[2] : 0; }
+let updVersion = null, updLast = 0;
+function checkUpdate(manual) {
+  if (location.protocol !== 'https:' && location.protocol !== 'http:') { if (manual) $('updInfo').textContent = 'Prüfen geht nur in der installierten App.'; return Promise.resolve(null); }
+  if (!manual && Date.now() - updLast < 60000) return Promise.resolve(updVersion);
+  updLast = Date.now();
+  if (manual) $('updInfo').textContent = 'Suche …';
+  const url = location.href.split('#')[0].split('?')[0].replace(/[^/]*$/, '') + 'index.html?v=' + Date.now();
+  return fetch(url, { cache: 'no-store' }).then(r => r.ok ? r.text() : Promise.reject(r.status)).then(t => {
+    const m = t.match(/const APP_VERSION = '([^']+)'/);
+    const remote = m ? m[1] : null;
+    if (remote && verNum(remote) > verNum(APP_VERSION)) {
+      updVersion = remote;
+      $('updText').textContent = `🆕 Neue Version ${remote} ist da`;
+      $('updBar').style.display = 'flex';
+      if (manual) $('updInfo').textContent = `Version ${remote} ist verfügbar.`;
+    } else if (manual) $('updInfo').textContent = `✓ Du hast die neueste Version (${APP_VERSION}).`;
+    return remote;
+  }).catch(() => { if (manual) $('updInfo').textContent = 'Keine Verbindung – bitte später nochmal.'; return null; });
+}
+function loadUpdate() {
+  $('updGo').disabled = true; $('updGo').textContent = 'Lädt …';
+  const go = () => location.replace(location.href.split('#')[0].split('?')[0] + '?v=' + encodeURIComponent(updVersion || Date.now()));
+  // alten Zwischenspeicher leeren, dann frisch laden
+  const clear = window.caches ? caches.keys().then(keys => Promise.all(keys.map(k => caches.delete(k)))) : Promise.resolve();
+  const swUpd = navigator.serviceWorker && navigator.serviceWorker.getRegistration ? navigator.serviceWorker.getRegistration().then(r => r && r.update()).catch(() => {}) : Promise.resolve();
+  Promise.all([clear, swUpd]).then(go, go);
+  setTimeout(go, 2500);   // falls etwas hängt
+}
+$('updGo').onclick = loadUpdate;
+$('infoUpd').onclick = () => checkUpdate(true);
+// ?v=… nach dem Laden wieder aus der Adresse nehmen
+if (/[?&]v=/.test(location.search)) { try { history.replaceState(null, '', location.href.split('?')[0] + location.hash); } catch (x) {} }
+setTimeout(() => checkUpdate(), 2500);
+setInterval(() => checkUpdate(), 30 * 60000);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') checkUpdate(); });
 
 // Zoomen per Zwei-Finger-Geste und Doppeltipp verhindern
 document.addEventListener('gesturestart', e => e.preventDefault());
