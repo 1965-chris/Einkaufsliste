@@ -1,7 +1,7 @@
 {
  "app": "Einkaufsliste",
  "version": "v1.52",
- "savedAt": "2026-12-20T16:53:24.604Z",
+ "savedAt": "2026-12-20T16:56:20.322Z",
  "items": [
   {
    "id": "mwzwtc4x5sy09w",
@@ -47,6 +47,33 @@
    "checkedAt": 1797351708473,
    "stockAdded": 12,
    "deleted": true
+  },
+  {
+   "id": "mxw38gcnpyoyb5",
+   "name": "Melita Bella Crema Ganze Bohnen",
+   "detail": "",
+   "qty": 5,
+   "unit": "Pck.",
+   "cat": "vorrat",
+   "note": "",
+   "offer": {
+    "shop": "EDEKA",
+    "price": 9.99,
+    "from": "2026-12-21",
+    "until": "2026-12-26",
+    "type": "app",
+    "special": true,
+    "pack": {
+     "n": 1,
+     "size": 1,
+     "u": "kg"
+    },
+    "deposit": null,
+    "regular": 17.99
+   },
+   "forStock": false,
+   "checked": false,
+   "updatedAt": 1797785778119
   }
  ],
  "favs": {
@@ -400,12 +427,12 @@
    "deleted": true
   },
   "melita bella crema ganze bohnen|": {
-   "count": 5,
+   "count": 6,
    "name": "Melita Bella Crema Ganze Bohnen",
    "detail": "",
    "cat": "vorrat",
    "unit": "Pck.",
-   "last": 1793131193984
+   "last": 1797785778119
   },
   "frischei-waffeln|meine küchen welt frischei waffeln": {
    "count": 1,
@@ -3370,6 +3397,43 @@
    },
    "deposit": null,
    "updatedAt": 1797346944937
+  },
+  "melita bella crema ganze bohnen||edeka|2026-12-21": {
+   "id": "melita bella crema ganze bohnen||edeka|2026-12-21",
+   "key": "melita bella crema ganze bohnen|",
+   "name": "Melita Bella Crema Ganze Bohnen",
+   "detail": "",
+   "date": "2026-12-21",
+   "shop": "EDEKA",
+   "price": 9.99,
+   "type": "app",
+   "special": true,
+   "pack": {
+    "n": 1,
+    "size": 1,
+    "u": "kg"
+   },
+   "deposit": null,
+   "updatedAt": 1797785778119
+  },
+  "melita bella crema ganze bohnen||edeka|2026-12-21|statt": {
+   "id": "melita bella crema ganze bohnen||edeka|2026-12-21|statt",
+   "key": "melita bella crema ganze bohnen|",
+   "name": "Melita Bella Crema Ganze Bohnen",
+   "detail": "",
+   "date": "2026-12-21",
+   "shop": "EDEKA",
+   "price": 17.99,
+   "type": "normal",
+   "special": false,
+   "pack": {
+    "n": 1,
+    "size": 1,
+    "u": "kg"
+   },
+   "deposit": null,
+   "note": "Vergleichspreis",
+   "updatedAt": 1797785778119
   }
  },
  "brands": {
@@ -5655,7 +5719,7 @@
     "u": "kg"
    },
    "deposit": null,
-   "updatedAt": 1793131250555
+   "updatedAt": 1797785778084
   },
   "reiniger|sagrotan hygiene spray": {
    "name": "Reiniger",
