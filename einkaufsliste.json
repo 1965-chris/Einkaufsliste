@@ -1,7 +1,7 @@
 {
  "app": "Einkaufsliste",
  "version": "v1.54",
- "savedAt": "2026-12-21T07:14:33.887Z",
+ "savedAt": "2026-12-21T08:30:21.422Z",
  "items": [
   {
    "id": "mwzwtc4x5sy09w",
@@ -6809,8 +6809,8 @@
    "browser": "Safari",
    "app": "Homebildschirm-App",
    "version": "v1.54",
-   "lastSeen": 1797837253468,
-   "updatedAt": 1797837253468
+   "lastSeen": 1797841821380,
+   "updatedAt": 1797841821380
   },
   "dmvin2gqiezawm": {
    "firstSeen": 1792618999868,
