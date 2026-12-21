@@ -1,7 +1,7 @@
 {
  "app": "Einkaufsliste",
  "version": "v1.54",
- "savedAt": "2026-12-21T13:19:53.421Z",
+ "savedAt": "2026-12-21T13:19:56.946Z",
  "items": [
   {
    "id": "mwzwtc4x5sy09w",
@@ -73,8 +73,10 @@
     "app": 9.99
    },
    "forStock": true,
-   "checked": false,
-   "updatedAt": 1797786426014
+   "checked": true,
+   "updatedAt": 1797859194638,
+   "checkedAt": 1797859194638,
+   "stockAdded": 5
   },
   {
    "id": "mxwomdfhhm5bg0",
@@ -97,8 +99,9 @@
     "app": null
    },
    "forStock": false,
-   "checked": false,
-   "updatedAt": 1797837270926
+   "checked": true,
+   "updatedAt": 1797859193604,
+   "checkedAt": 1797859193604
   }
  ],
  "favs": {
@@ -6922,9 +6925,9 @@
    "detail": "",
    "cat": "vorrat",
    "unit": "Pck.",
-   "qty": 4,
+   "qty": 9,
    "min": 2,
-   "updatedAt": 1795840002565
+   "updatedAt": 1797859194639
   },
   "h-milch 1,5%|laktosefrei": {
    "key": "h-milch 1,5%|laktosefrei",
