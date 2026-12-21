@@ -1,7 +1,7 @@
 {
  "app": "Einkaufsliste",
  "version": "v1.54",
- "savedAt": "2026-12-21T02:55:45.025Z",
+ "savedAt": "2026-12-21T07:14:13.510Z",
  "items": [
   {
    "id": "mwzwtc4x5sy09w",
@@ -105,7 +105,7 @@
   "melita barista ganze bohnen": {
    "name": "Melita Barista Ganze Bohnen",
    "count": 2,
-   "last": 1797821576828,
+   "last": 1797837252758,
    "cat": "vorrat",
    "deleted": true
   },
@@ -6809,8 +6809,8 @@
    "browser": "Safari",
    "app": "Homebildschirm-App",
    "version": "v1.54",
-   "lastSeen": 1797821577599,
-   "updatedAt": 1797821577599
+   "lastSeen": 1797837253468,
+   "updatedAt": 1797837253468
   },
   "dmvin2gqiezawm": {
    "firstSeen": 1792618999868,
