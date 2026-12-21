@@ -1,7 +1,7 @@
 {
  "app": "Einkaufsliste",
  "version": "v1.54",
- "savedAt": "2026-12-21T02:55:01.697Z",
+ "savedAt": "2026-12-21T02:55:45.025Z",
  "items": [
   {
    "id": "mwzwtc4x5sy09w",
@@ -80,8 +80,8 @@
    "id": "mxwomdfhhm5bg0",
    "name": "Rindergulasch",
    "detail": "",
-   "qty": 1,
-   "unit": "kg",
+   "qty": 600,
+   "unit": "g",
    "cat": "fleisch",
    "note": "",
    "offer": {
@@ -98,7 +98,7 @@
    },
    "forStock": false,
    "checked": false,
-   "updatedAt": 1797821699453
+   "updatedAt": 1797821742608
   }
  ],
  "favs": {
@@ -770,7 +770,7 @@
    "name": "Rindergulasch",
    "detail": "",
    "cat": "fleisch",
-   "unit": "kg",
+   "unit": "g",
    "last": 1797821699453
   }
  },
@@ -1726,8 +1726,8 @@
    "name": "Rindergulasch",
    "variants": [],
    "cat": "fleisch",
-   "unit": "kg",
-   "updatedAt": 1797821699453
+   "unit": "g",
+   "updatedAt": 1797821742608
   }
  },
  "prices": {
@@ -6792,11 +6792,11 @@
    "name": "Rindergulasch",
    "detail": "",
    "cat": "fleisch",
-   "unit": "kg",
+   "unit": "g",
    "shop": "EDEKA",
    "pack": null,
    "deposit": null,
-   "updatedAt": 1797821699452
+   "updatedAt": 1797821742608
   }
  },
  "devices": {
