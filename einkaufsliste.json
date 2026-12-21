@@ -1,7 +1,7 @@
 {
  "app": "Einkaufsliste",
  "version": "v1.54",
- "savedAt": "2026-12-21T13:20:02.174Z",
+ "savedAt": "2026-12-21T13:20:13.369Z",
  "items": [
   {
    "id": "mwzwtc4x5sy09w",
@@ -6975,9 +6975,9 @@
    "detail": "Laktosefrei",
    "cat": "vorrat",
    "unit": "",
-   "qty": 10,
+   "qty": 8,
    "min": 4,
-   "updatedAt": 1797351721658
+   "updatedAt": 1797859211106
   },
   "tomaten (dose)|aldi tomaten gehackt": {
    "key": "tomaten (dose)|aldi tomaten gehackt",
