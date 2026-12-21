@@ -1,7 +1,7 @@
 {
  "app": "Einkaufsliste",
  "version": "v1.54",
- "savedAt": "2026-12-21T02:52:57.640Z",
+ "savedAt": "2026-12-21T02:55:01.697Z",
  "items": [
   {
    "id": "mwzwtc4x5sy09w",
@@ -75,6 +75,30 @@
    "forStock": true,
    "checked": false,
    "updatedAt": 1797786426014
+  },
+  {
+   "id": "mxwomdfhhm5bg0",
+   "name": "Rindergulasch",
+   "detail": "",
+   "qty": 1,
+   "unit": "kg",
+   "cat": "fleisch",
+   "note": "",
+   "offer": {
+    "shop": "EDEKA",
+    "price": 15.9,
+    "from": "2026-12-21",
+    "until": "2026-12-26",
+    "type": "angebot",
+    "special": true,
+    "pack": null,
+    "deposit": null,
+    "regular": 27.9,
+    "app": null
+   },
+   "forStock": false,
+   "checked": false,
+   "updatedAt": 1797821699453
   }
  ],
  "favs": {
@@ -740,6 +764,14 @@
    "cat": "vorrat",
    "unit": "",
    "last": 1797346944938
+  },
+  "rindergulasch|": {
+   "count": 1,
+   "name": "Rindergulasch",
+   "detail": "",
+   "cat": "fleisch",
+   "unit": "kg",
+   "last": 1797821699453
   }
  },
  "stars": {
@@ -1689,6 +1721,13 @@
     "die offenfrische tomate basilikum": 1793650214493
    },
    "updatedAt": 1793650214493
+  },
+  "rindergulasch": {
+   "name": "Rindergulasch",
+   "variants": [],
+   "cat": "fleisch",
+   "unit": "kg",
+   "updatedAt": 1797821699453
   }
  },
  "prices": {
@@ -3454,6 +3493,35 @@
    "deposit": null,
    "note": "mit App",
    "updatedAt": 1797786426015
+  },
+  "rindergulasch||edeka|2026-12-21": {
+   "id": "rindergulasch||edeka|2026-12-21",
+   "key": "rindergulasch|",
+   "name": "Rindergulasch",
+   "detail": "",
+   "date": "2026-12-21",
+   "shop": "EDEKA",
+   "price": 15.9,
+   "type": "angebot",
+   "special": true,
+   "pack": null,
+   "deposit": null,
+   "updatedAt": 1797821699452
+  },
+  "rindergulasch||edeka|2026-12-21|statt": {
+   "id": "rindergulasch||edeka|2026-12-21|statt",
+   "key": "rindergulasch|",
+   "name": "Rindergulasch",
+   "detail": "",
+   "date": "2026-12-21",
+   "shop": "EDEKA",
+   "price": 27.9,
+   "type": "normal",
+   "special": false,
+   "pack": null,
+   "deposit": null,
+   "note": "Vergleichspreis",
+   "updatedAt": 1797821699452
   }
  },
  "brands": {
@@ -6719,6 +6787,16 @@
    },
    "deposit": null,
    "updatedAt": 1797351701155
+  },
+  "rindergulasch|": {
+   "name": "Rindergulasch",
+   "detail": "",
+   "cat": "fleisch",
+   "unit": "kg",
+   "shop": "EDEKA",
+   "pack": null,
+   "deposit": null,
+   "updatedAt": 1797821699452
   }
  },
  "devices": {
