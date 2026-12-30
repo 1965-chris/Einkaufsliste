@@ -1,7 +1,7 @@
 {
  "app": "Einkaufsliste",
  "version": "v1.54",
- "savedAt": "2026-12-30T07:19:15.659Z",
+ "savedAt": "2026-12-30T07:20:54.657Z",
  "items": [
   {
    "id": "mwzwtc4x5sy09w",
@@ -6965,9 +6965,9 @@
    "detail": "",
    "cat": "vorrat",
    "unit": "Pck.",
-   "qty": 8,
+   "qty": 6,
    "min": 2,
-   "updatedAt": 1797859222208
+   "updatedAt": 1798615252411
   },
   "h-milch 1,5%|laktosefrei": {
    "key": "h-milch 1,5%|laktosefrei",
