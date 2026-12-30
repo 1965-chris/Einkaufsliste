@@ -1,7 +1,7 @@
 {
  "app": "Einkaufsliste",
  "version": "v1.54",
- "savedAt": "2026-12-30T07:20:54.657Z",
+ "savedAt": "2026-12-30T07:21:00.773Z",
  "items": [
   {
    "id": "mwzwtc4x5sy09w",
@@ -6995,9 +6995,9 @@
    "detail": "Miva Medium",
    "cat": "getraenk",
    "unit": "",
-   "qty": 2,
+   "qty": 1,
    "min": 0,
-   "updatedAt": 1797351730546
+   "updatedAt": 1798615258611
   },
   "h-milch 1,5%|bärenmarke hmilch 1,5%": {
    "key": "h-milch 1,5%|bärenmarke hmilch 1,5%",
