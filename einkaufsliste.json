@@ -1,7 +1,7 @@
 {
  "app": "Einkaufsliste",
  "version": "v1.54",
- "savedAt": "2026-12-30T07:21:00.773Z",
+ "savedAt": "2026-12-30T07:21:09.171Z",
  "items": [
   {
    "id": "mwzwtc4x5sy09w",
@@ -6955,9 +6955,9 @@
    "detail": "",
    "cat": "getraenk",
    "unit": "",
-   "qty": 5,
+   "qty": 4,
    "min": 2,
-   "updatedAt": 1797859232092
+   "updatedAt": 1798615266929
   },
   "melita bella crema ganze bohnen|": {
    "key": "melita bella crema ganze bohnen|",
