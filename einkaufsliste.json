@@ -1,7 +1,7 @@
 {
  "app": "Einkaufsliste",
  "version": "v1.54",
- "savedAt": "2026-12-30T07:19:01.079Z",
+ "savedAt": "2026-12-30T07:19:15.659Z",
  "items": [
   {
    "id": "mwzwtc4x5sy09w",
@@ -7005,9 +7005,9 @@
    "detail": "Bärenmarke HMilch 1,5%",
    "cat": "vorrat",
    "unit": "",
-   "qty": 10,
+   "qty": 6,
    "min": 0,
-   "updatedAt": 1797859214423
+   "updatedAt": 1798615153307
   }
  }
 }
